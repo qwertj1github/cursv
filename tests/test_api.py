@@ -65,3 +65,7 @@ def test_old_db(client):
         conn.execute("INSERT INTO masterclasses VALUES(1,'Лепка','Описание','Глина','2099-01-01',500,5)")
     item = client.get('/masterclasses/1').json()
     assert item['cover'] is None and item['title'] == 'Лепка'
+def test_health(client):
+    response = client.get('/health')
+    assert response.status_code == 200
+    assert response.json() == {'status': 'ok'}
