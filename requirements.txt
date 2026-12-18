@@ -1,0 +1,4 @@
+fastapi==0.128.2
+uvicorn>=0.34,<1
+email-validator>=2,<3
+Pillow>=11.3,<14
